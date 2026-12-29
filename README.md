@@ -1,32 +1,26 @@
-# Document perspective correction
+# Document scanning with perspective correction
 
-Can a tilted page be recovered without a manual crop?
+**Undergraduate coursework** · [Original source](original-version/%DA%AF%D8%B1%D8%A7%D9%81%DB%8C%DA%A9%201.py) · [All original files](original-version/) · [Technical report](docs/report.md)
 
-Gaussian blur and Canny edges produce contours.
+I wrote this undergraduate vision project to turn a photograph of a page into a front-facing image. The part I wanted to understand was how four unordered points determine the shape of the output.
 
-## Main finding
+I am publishing the code I wrote during my degree to show how I approached the problem, implemented the steps by hand and reasoned about the results. The report follows my corner-ordering and sizing logic through to the OpenCV warp.
 
-The generated 600 × 450 scene produced a 510 × 343 rectified page. The test checks corner ordering and the empty-contour case.
+## A guided reading
 
-![Synthetic scanner output](docs/scan.png)
+| What to inspect | Source |
+| --- | --- |
+| Edges and ranked contours | [`گرافیک 1.py` · 4–26](original-version/%DA%AF%D8%B1%D8%A7%D9%81%DB%8C%DA%A9%201.py#L4-L26) |
+| Selecting and ordering the corners | [`گرافیک 1.py` · 27–49](original-version/%DA%AF%D8%B1%D8%A7%D9%81%DB%8C%DA%A9%201.py#L27-L49) |
+| Output dimensions and homography | [`گرافیک 1.py` · 50–70](original-version/%DA%AF%D8%B1%D8%A7%D9%81%DB%8C%DA%A9%201.py#L50-L70) |
+| Gray and color enhancement | [`گرافیک 1.py` · 71–91](original-version/%DA%AF%D8%B1%D8%A7%D9%81%DB%8C%DA%A9%201.py#L71-L91) |
 
-## Run locally
+## Working with the original
 
-Use Python 3.12 from the repository root. These commands use PowerShell.
+Python, NumPy and a desktop build of opencv-python. The script opens interactive windows and reads an absolute image path. In a working copy, select a photo you own and use a separate output directory for the two JPEGs. The input photo is excluded.
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m unittest -v
-.\.venv\Scripts\python.exe main.py
-```
+## Version history
 
-On Linux or macOS, use `.venv/bin/python` as the interpreter after creating the environment. Use the environment interpreter for all additional commands.
+The [later adaptation](edited-version/README.md) has its own code, tests and [experiment report](edited-version/docs/report.md). CI checks the original files for integrity and syntax. The execution tests run only on the later adaptation.
 
-Inspect `outputs/example.png`, `outputs/gray.png` and `outputs/color.png`. To scan your own picture, run `python main.py --input data/page.jpg`.
-
-## Interpretation
-
-A larger quadrilateral can be mistaken for the page. Shadows, blur and curled paper need separate evaluation. This example tests geometry on a generated page.
-
-[Read the technical report](docs/report.md) · [Inspect the implementation](main.py) · [Review the test](test_main.py)
+The GitHub dates reflect publication and review. [File checksums](docs/source-sha256.txt) identify the archived source.
